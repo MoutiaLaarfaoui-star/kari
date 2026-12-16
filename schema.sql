@@ -8,7 +8,7 @@ CREATE TABLE client (
     prenom VARCHAR(100) NOT NULL,
     telephone VARCHAR(10) NOT NULL UNIQUE,
     email VARCHAR(150)
-);
+); 
 
 CREATE TABLE vehicule (
     id_vehicule INT AUTO_INCREMENT PRIMARY KEY,
