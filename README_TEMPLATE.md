@@ -8,13 +8,13 @@
 
 ## 2. Installation
 
-SGBD choisi : *MySQL*
+SGBD choisi : *MySQL-26.10*
 
 ```bash
 # commandes pour créer la base puis exécuter les scripts
 # ex. mysql -u root -p < schema.sql
-#     mysql -u root -p kraya < seed.sql
-#     mysql -u root -p kraya < queries.sql
+#     mysql -u root -p kari < seed.sql
+#     mysql -u root -p kari < queries.sql
 ```
 
 ## 3. Modélisation
@@ -37,7 +37,7 @@ SGBD choisi : *MySQL*
 
 ### ERD
 
-![ERD](ERD/kari-ERD.png)
+![ERD](kari-ERD/kari-ERD.png)
 
 *Si une relation N:N apparaît entre client et véhicule, expliquez ici le rôle de la table pivot.*
 
