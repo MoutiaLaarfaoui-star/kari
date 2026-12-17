@@ -41,3 +41,13 @@ ORDER BY mois;
 
 -- 4) clients sans réservation avec LEFT JOIN
 
+SELECT
+    c.id_client,
+    c.nom,
+    c.prenom
+FROM client c
+
+LEFT JOIN reservation r
+    ON c.id_client = r.id_client
+
+WHERE r.id_reservation IS NULL;
