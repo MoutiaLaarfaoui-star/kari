@@ -53,3 +53,13 @@ LEFT JOIN reservation r
 WHERE r.id_reservation IS NULL;
 
 -- 5) véhicules dont le prix_jour dépasse la moyenne
+
+SELECT
+    marque,
+    modele,
+    prix_jour
+FROM vehicule
+WHERE prix_jour > (
+    SELECT AVG(prix_jour)
+    FROM vehicule
+);
