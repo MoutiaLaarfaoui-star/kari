@@ -51,3 +51,5 @@ LEFT JOIN reservation r
     ON c.id_client = r.id_client
 
 WHERE r.id_reservation IS NULL;
+
+-- 5) véhicules dont le prix_jour dépasse la moyenne
