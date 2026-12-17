@@ -69,3 +69,7 @@ WHERE prix_jour > (
 SELECT statut, COUNT(id_reservation) AS total_reservations
 FROM reservation
 GROUP BY statut;
+
+-- 7) clients ayant plus de 2 réservations avec HAVING
+
+SELECT  
