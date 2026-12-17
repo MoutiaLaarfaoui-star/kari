@@ -12,3 +12,22 @@ WHERE NOT EXISTS (
 
 -- 2) réservations d'un client avec modèle et immatriculation
 
+SELECT
+    c.nom,
+    c.prenom,
+    v.marque,
+    v.modele,
+    v.immatriculation,
+    r.date_debut,
+    r.date_fin
+FROM reservation r
+
+INNER JOIN client c
+    ON r.id_client = c.id_client
+
+INNER JOIN vehicule v
+    ON r.id_vehicule = v.id_vehicule
+
+WHERE c.id_client = 1;
+
+-- 3) 
