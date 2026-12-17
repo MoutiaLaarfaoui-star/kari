@@ -30,4 +30,11 @@ INNER JOIN vehicule v
 
 WHERE c.id_client = 1;
 
--- 3) 
+-- 3) chiffre d'affaires par mois
+
+SELECT
+    DATE_FORMAT(date_paiement, '%Y-%m') AS mois,
+    SUM(montant) AS chiffre_affaires
+FROM paiement
+GROUP BY DATE_FORMAT(date_paiement, '%Y-%m')
+ORDER BY mois;
