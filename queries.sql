@@ -38,3 +38,6 @@ SELECT
 FROM paiement
 GROUP BY DATE_FORMAT(date_paiement, '%Y-%m')
 ORDER BY mois;
+
+-- 4) clients sans réservation avec LEFT JOIN
+
