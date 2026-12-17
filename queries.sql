@@ -72,4 +72,49 @@ GROUP BY statut;
 
 -- 7) clients ayant plus de 2 réservations avec HAVING
 
-SELECT  
+SELECT id_client, COUNT(id_reservation) AS total_reservations
+FROM reservation
+GROUP BY id_client
+HAVING COUNT(id_reservation) > 2;
+
+-- 8)  total encaissé par véhicule
+
+SELECT
+    v.id_vehicule,
+    v.marque,
+    v.modele,
+    SUM(p.montant) AS total_encaisse
+FROM vehicule v
+INNER JOIN reservation r
+    ON v.id_vehicule = r.id_vehicule
+INNER JOIN paiement p
+    ON r.id_reservation = p.id_reservation
+GROUP BY
+    v.id_vehicule,
+    v.marque,
+    v.modele
+ORDER BY total_encaisse DESC;
+
+--  9) entretiens prévus dans 30 jours
+
+SELECT *
+FROM entretien
+WHERE date_entretien BETWEEN CURDATE()
+AND DATE_ADD(CURDATE(), INTERVAL 30 DAY);
+
+-- 10) top 3 des véhicules les plus loués avec LIMIT. Chaque requête répond à une question métier écrite en commentaire.
+
+SELECT
+    v.id_vehicule,
+    v.marque,
+    v.modele,
+    COUNT(r.id_reservation) AS total_locations
+FROM vehicule v
+INNER JOIN reservation r
+    ON v.id_vehicule = r.id_vehicule
+GROUP BY
+    v.id_vehicule,
+    v.marque,
+    v.modele
+ORDER BY total_locations DESC
+LIMIT 3;
