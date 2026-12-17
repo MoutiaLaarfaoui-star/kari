@@ -63,3 +63,9 @@ WHERE prix_jour > (
     SELECT AVG(prix_jour)
     FROM vehicule
 );
+
+-- 6) réservations par statut avec GROUP BY 
+
+SELECT statut, COUNT(id_reservation) AS total_reservations
+FROM reservation
+GROUP BY statut;
